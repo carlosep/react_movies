@@ -1,6 +1,9 @@
 import MovieCard from '../components/MovieCard.jsx'
+import { useState } from 'react' // this is a hook
 
 function Home() {
+  const [searchQuery, setSearchQuery] = useState(''); // state for search term
+
   const movies = [
     { id: 1, title: 'Inception', release_date: '2010', url: 'https://upload.wikimedia.org/wikipedia/en/2/2e/Inception_%282010%29_theatrical_poster.jpg' },
     { id: 2, title: 'The Matrix', release_date: '1999', url: 'https://upload.wikimedia.org/wikipedia/pt/c/c1/The_Matrix_Poster.jpg' },
@@ -10,20 +13,21 @@ function Home() {
     { id: 6, title: 'Fight Club', release_date: '1999', url: 'https://upload.wikimedia.org/wikipedia/en/f/fc/Fight_Club_poster.jpg' }
   ];
 
-  const handleSearch = (event) => {
-
+  const handleSearch = (e) => {
+    e.preventDefault();
   }
 
   return (
     <div className="home">
       <form className="search-form" onSubmit={handleSearch}>
-        <input type="text" placeholder="Search movies..." className='search-input'/>
+        <input type="text" placeholder="Search movies..." className='search-input' value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
         <button type="submit" className='search-button'>Search</button>
-        </form>
+      </form>
       <div className="movie-grid">
-       {movies.map((movie) => (
+        {movies.map((movie) => (
+          movie.title.toLowerCase().startsWith(searchQuery.toLowerCase()) &&
           <MovieCard key={movie.id} movie={movie} />
-       ))}
+        ))}
       </div>
     </div>
   );
