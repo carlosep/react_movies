@@ -1,16 +1,24 @@
 import '../css/MovieCard.css';
+import { useMovieContext } from '../contexts/MovieContext';
 
 function MovieCard({ movie }) {
+  const { isFavorite, addToFavorites, removeFromFavorites } = useMovieContext();
+  const favorite = isFavorite(movie.id);
 
-  function toggleFavorite() {
-    alert(`Toggled favorite for ${movie.title}`);
+  function toggleFavorite(e) {
+    e.preventDefault();
+    if (favorite) {
+      removeFromFavorites(movie.id);
+    } else {
+      addToFavorites(movie);
+    }
   }
 
 return <div className="movie-card">  
     <div className="movie-poster">
       <img src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`} alt={movie.title} />
       <div className="movie-overlay">
-        <button className="favorite-btn" onClick={toggleFavorite}>
+        <button className={`favorite-btn ${favorite ? 'active' : ''}`} onClick={toggleFavorite}>
           ♥
         </button>
       </div>
