@@ -35,8 +35,21 @@ function Home() {
   //   { id: 6, title: 'Fight Club', release_date: '1999', url: 'https://upload.wikimedia.org/wikipedia/en/f/fc/Fight_Club_poster.jpg' }
   // ];
 
-  const handleSearch = (e) => {
+  const handleSearch = async (e) => {
     e.preventDefault();
+    if (!searchQuery.trim()) return
+    if (loading) return;
+    setLoading(true);
+    try {
+      const searchResults = await searchMovies(searchQuery);
+      setMovies(searchResults);
+      setError(null);
+    } catch (error) {
+      console.error("Error searching movies:", error);
+      setError("Failed to search movies.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -51,7 +64,6 @@ function Home() {
       ) : (
         <div className="movies-grid">
           {movies.map((movie) => (
-            movie.title.toLowerCase().startsWith(searchQuery.toLowerCase()) &&
             <MovieCard key={movie.id} movie={movie} />
           ))}
         </div>)
