@@ -1,5 +1,6 @@
 import MovieCard from '../components/MovieCard.jsx'
 import { useState } from 'react' // this is a hook
+import '../css/Home.css';
 
 function Home() {
   const [searchQuery, setSearchQuery] = useState(''); // state for search term
@@ -23,7 +24,7 @@ function Home() {
         <input type="text" placeholder="Search movies..." className='search-input' value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
         <button type="submit" className='search-button'>Search</button>
       </form>
-      <div className="movie-grid">
+      <div className="movies-grid">
         {movies.map((movie) => (
           movie.title.toLowerCase().startsWith(searchQuery.toLowerCase()) &&
           <MovieCard key={movie.id} movie={movie} />
