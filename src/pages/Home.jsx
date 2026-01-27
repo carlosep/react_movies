@@ -45,12 +45,19 @@ function Home() {
         <input type="text" placeholder="Search movies..." className='search-input' value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
         <button type="submit" className='search-button'>Search</button>
       </form>
-      <div className="movies-grid">
-        {movies.map((movie) => (
-          movie.title.toLowerCase().startsWith(searchQuery.toLowerCase()) &&
-          <MovieCard key={movie.id} movie={movie} />
-        ))}
-      </div>
+      {error && <div className='error-message'>{error}</div>}
+      {loading ? (
+        <div className='loading'><img src="https://cdn.pixabay.com/animation/2023/11/09/03/05/03-05-45-320_512.gif" alt="Loading..." /></div>
+      ) : (
+        <div className="movies-grid">
+          {movies.map((movie) => (
+            movie.title.toLowerCase().startsWith(searchQuery.toLowerCase()) &&
+            <MovieCard key={movie.id} movie={movie} />
+          ))}
+        </div>)
+      }
+
+
     </div>
   );
 }
